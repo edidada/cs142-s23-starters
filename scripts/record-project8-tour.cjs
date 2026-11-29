@@ -23,9 +23,9 @@ const fs=require('node:fs');const assert=require('node:assert/strict');const {ex
   await button.click();await card.getByRole('button',{name:'Unlike',exact:true}).waitFor();await page.waitForTimeout(9000);
   await card.getByRole('button',{name:'Unlike',exact:true}).click();await page.waitForTimeout(10000);
   const second=await browser.newContext();
-  await second.request.post(base+'/admin/login',{data:{login_name:'ripley',password:'weak'}});
+  const actor=await (await second.request.post(base+'/admin/login',{data:{login_name:'ripley',password:'weak'}})).json();
   const bytes=fs.readFileSync('project8/test/testPhoto.jpg');await second.request.post(base+'/photos/new',{multipart:{uploadedphoto:{name:'tour.jpg',mimeType:'image/jpeg',buffer:bytes}}});
-  const sidebar=page.locator('.latest-activity').filter({hasText:'Photo Upload'}).first();await sidebar.locator('img').waitFor({timeout:10000});
+  const sidebar=page.locator('[data-activity-user="'+actor._id+'"]').filter({hasText:'Photo Upload'});await sidebar.locator('img').waitFor({timeout:10000});
   cue('sidebar','A second session has uploaded a photo. Without reloading this page, the sidebar automatically updates the other user latest activity and shows an upload thumbnail. It polls every two seconds and also reports login, logout, registration, and comments.');
   await sidebar.scrollIntoViewIfNeeded();await page.waitForTimeout(19000);
   await page.getByRole('link',{name:'Activities',exact:true}).click();await page.locator('.activities article').first().waitFor();
