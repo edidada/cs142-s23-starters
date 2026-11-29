@@ -7,3 +7,6 @@
 Actions原Project7三个Mocha文件保持原样（36项），独立浏览器必做回归+14点故事专项，多用户与20次并发重复点赞、本人状态持久化、摘要oracle、侧栏另一会话上传自动缩略图、前五与刷新、全部五活动类型。尚待真实执行与截图核验。
 
 submission.txt提供点数、操作路径和测试账号。带讲解视频URL仍PENDING，正式提交未完成；不能把功能通过称为视频已交付。全部课程执行在Actions，本地仅源码与语法检查。
+
+## 讲解视频制作（待CI及核验）
+新增Actions真实浏览器录制脚本record-project8-tour.cjs，操作四个故事，espeak合成英文讲解并明确标注synthetic narration。ffmpeg合成MP4，ffprobe验证音视频流及不超过14×12=168秒。尚未生成/发布最终链接，submission.txt暂仍PENDING。

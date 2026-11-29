@@ -46,6 +46,9 @@ jobs:
           (cd project8/test && npm test) | tee results/official-tests.log
           node scripts/verify-project8-baseline.cjs
           node scripts/verify-project8.cjs
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak
+          node scripts/record-project8-tour.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
