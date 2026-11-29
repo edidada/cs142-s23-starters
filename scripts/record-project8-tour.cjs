@@ -39,6 +39,9 @@ const fs=require('node:fs');const assert=require('node:assert/strict');const {ex
   filter.push(cues.map((_,i)=>'[a'+i+']').join('')+'amix=inputs='+cues.length+':duration=longest:normalize=0[a]');
   execFileSync('ffmpeg',['-y',...inputs,'-filter_complex',filter.join(';'),'-map','[a]','results/tour-narration.wav'],{stdio:'pipe'});
   execFileSync('ffmpeg',['-y','-i',raw,'-i','results/tour-narration.wav','-c:v','libx264','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-shortest','-movflags','+faststart','results/project8-tour.mp4'],{stdio:'pipe'});
+  for(const item of cues){
+    execFileSync('ffmpeg',['-y','-ss',String((item.offsetMs+3000)/1000),'-i','results/project8-tour.mp4','-frames:v','1','-vf','scale=550:380','results/tour-'+item.name+'.png'],{stdio:'pipe'});
+  }
   const probe=JSON.parse(execFileSync('ffprobe',['-v','quiet','-show_format','-show_streams','-of','json','results/project8-tour.mp4'],{encoding:'utf8'}));
   assert(Number(probe.format.duration)>60&&Number(probe.format.duration)<=14*12);assert(probe.streams.some(s=>s.codec_type==='audio'));assert(probe.streams.some(s=>s.codec_type==='video'));
   fs.writeFileSync('results/tour-manifest.json',JSON.stringify({syntheticNarration:true,storyPoints:14,cues,durationSeconds:Number(probe.format.duration),maximumSeconds:168,pageErrors:errors,sourceRecording:raw,probe},null,2));
