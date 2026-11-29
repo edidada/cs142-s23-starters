@@ -23,7 +23,8 @@ Keep a session open while a second account logs in/uploads/comments/logs out. Th
 Total Story Points: 14
 
 Marketing Video URL (ensure permissions are set to public viewing):
-PENDING - narrated video not yet produced or published. This is a self-study implementation, not a completed formal class submission.
+https://github.com/edidada/cs142-s23-starters/releases/download/project8-tour-20261129/project8-tour.mp4
+Real browser recording with explicitly synthetic English narration. Self-study tour, not a formal class submission. Publication is verified in the external langnote final evidence ledger.
 
 Is it OK if we post your Marketing Video URL on the class discussion forum?
 No

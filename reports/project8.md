@@ -10,3 +10,7 @@ submission.txt提供点数、操作路径和测试账号。带讲解视频URL仍
 
 ## 讲解视频制作（待CI及核验）
 新增Actions真实浏览器录制脚本record-project8-tour.cjs，操作四个故事，espeak合成英文讲解并明确标注synthetic narration。ffmpeg合成MP4，ffprobe验证音视频流及不超过14×12=168秒。尚未生成/发布最终链接，submission.txt暂仍PENDING。
+
+## 最终交付路由
+
+视频固定地址见project8/submission.txt，GitHub Release project8-tour-20261129。是否已生成、时长/音视频检查、画面核验、最终CI/哈希和发布状态，以langnote courses/lab-reports/CS142-project8-final-analysis.md最新条目为准。四个故事的工程实现及14点计算不是课程教师给分；仍不授权课堂分享。
